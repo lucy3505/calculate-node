@@ -15,7 +15,6 @@ function Qiebian() {
   const [count, setCount] = useState(1);
   const [reset, setReset] = useState(true);
   const [special, setSpecial] = useState(0);
-  const [form] = Form.useForm();
 
   const style = {
     display: "flex",
@@ -31,16 +30,27 @@ function Qiebian() {
     console.log(value);
     setCount(value);
   };
+  const handleLess18 = e => {
+    setMore18(0);
+
+    setLess18(e.target.value);
+  };
+  const handleMore18 = e => {
+    setLess18(0);
+
+    setMore18(e.target.value);
+  };
 
   useEffect(() => {
+    debugger;
     let total =
       length + Number(thickness) + width + less18 + more18 + texture + special;
 
-    if (Number(thickness) === 50 && count >= 9) {
+    if (Number(thickness === 50 || thickness === 45) && count >= 9) {
       const num = count - 8;
       total = total + num * 7;
     }
-    if (Number(thickness) === 45 && count >= 7) {
+    if (thickness === "50" && count >= 7) {
       const num = count - 6;
       total = total + num * 7;
     }
@@ -144,7 +154,7 @@ function Qiebian() {
                   value={less18}
                   buttonStyle="solid"
                   style={style}
-                  onChange={e => setLess18(e.target.value)}
+                  onChange={handleLess18}
                 >
                   <Radio.Button value={5}> 一分二</Radio.Button>
                   <Radio.Button value={15}>一分三</Radio.Button>
@@ -156,7 +166,7 @@ function Qiebian() {
                   value={more18}
                   buttonStyle="solid"
                   style={style}
-                  onChange={e => setMore18(e.target.value)}
+                  onChange={handleMore18}
                 >
                   <Radio.Button value={5}> 一分二</Radio.Button>
                   <Radio.Button value={10}>一分三</Radio.Button>

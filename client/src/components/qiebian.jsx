@@ -114,7 +114,7 @@ function Kaiping() {
       />
       <Row gutter={10}>
         <Col span={3}>
-          <Card title="开平厚度(mm)" variant="borderless">
+          <Card title="切边厚度(mm)" variant="borderless">
             <Flex gap="middle">
               <Radio.Group
                 value={thickness}
@@ -131,7 +131,7 @@ function Kaiping() {
           </Card>
         </Col>
         <Col span={3}>
-          <Card title="开平宽度(mm)" variant="borderless">
+          <Card title="切边宽度(mm)" variant="borderless">
             <Flex gap="middle">
               <Radio.Group
                 value={width}
@@ -146,7 +146,7 @@ function Kaiping() {
           </Card>
         </Col>
         <Col span={4}>
-          <Card title="开平长度" variant="borderless" type="inner">
+          <Card title="切边长度" variant="borderless" type="inner">
             <Flex gap="middle">
               <Radio.Group
                 buttonStyle="solid"

@@ -16,7 +16,7 @@ const tabListNoTitle = [
   },
   {
     key: "fentiao",
-    label: "分条",
+    label: "分条(纵剪)",
   },
 ];
 const contentListNoTitle = {
